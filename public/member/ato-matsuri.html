@@ -265,6 +265,13 @@
         document.getElementById("next-character").style.display = "none";
     }
 
+    // 初回読み込み時のテキスト設定
+    const initialData = characterImages[currentIndex];
+
+    document.getElementById("character-description").textContent = initialData.description;
+    document.getElementById("character-status").textContent = initialData.status;
+    document.getElementById("character-history").textContent = initialData.history;
+
     </script>
 
 </body>
