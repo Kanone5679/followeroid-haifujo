@@ -67,9 +67,10 @@
                     二人称：きみ
                 </p>
                 <hr>
-                <p>
-                    推奨エンジン：doppeltler64<br>
-                    得意な音域：mid2～hi
+                <p id="character-status">
+                    <!-- 推奨エンジン：doppeltler64<br>
+                    得意なジャンル：和ロック・演歌<br>
+                    得意な音域：mid2～hi -->
                 </p>
                 <hr>
                 <p>年齢も性別も、どこに住んでいるかも分からない。<br>
@@ -113,14 +114,14 @@
             <section class="history">
                 <h2>更新履歴</h2>
 
-                <p>
-                    2026.09.27　単独音v1.00作成<br>
+                <p id="character-history">
+                    <!-- 2026.09.27　単独音v1.00作成<br>
                     2026.09.28　単独音v1.01公開<br>
                     2026.10.10　単独音v1.02公開/単独音（囁）v1.00公開<br>
                     2026.10.25　連続音プロトタイプ作成<br>
                     2026.10.28　単独音（囁）v1.01公開<br>
                     2026.11.14　連続音v1.00作成<br>
-                    2026.12.01　単独音v1.03公開
+                    2026.12.01　単独音v1.03公開 -->
                 </p>
             </section>
 
@@ -136,25 +137,55 @@
 
     <script>
 
+    // 更新履歴の定義
+    const historytandokuon = 
+        `2026.09.27　v1.00作成
+        2026.09.28　v1.01公開
+        2026.10.10　v1.02公開
+        2026.12.01　v1.03公開
+    `;
+
+    const historysasayaki = 
+        `2026.10.10　v1.00公開
+        2026.10.28　v1.01公開
+    `;
+
+    const historyrenzokuon = 
+        `2026.10.25　プロトタイプ作成
+        2026.11.14　v1.00作成
+    `;
+
     // 立ち絵の登録
     const characterImages = [
 
         {
             src: "../img/matsuritachie.png",
             alt: "阿藤まつり立ち絵",
-            description: "阿藤まつり"
+            description: "阿藤まつり",
+            status: `推奨エンジン：doppeltler64
+                    得意なジャンル：和ロック・演歌
+                    得意な音域：mid2～hi`,
+            history: historytandokuon
         },
 
         {
             src: "../img/matsuri_sasayakitachie.png",
             alt: "阿藤まつり（囁）立ち絵",
-            description: "阿藤まつり（囁）"
+            description: "阿藤まつり（囁）",
+            status: `推奨エンジン：tn_fnds・hifisampler
+                    得意なジャンル：バラード
+                    得意な音域：mid2～hi`,
+            history: historysasayaki
         },
 
         {
             src: "../img/matsuri_renzokuontachie.png",
             alt: "阿藤まつり（連続音）立ち絵",
-            description: "阿藤まつり（連続音）"
+            description: "阿藤まつり（連続音）",
+            status: `推奨エンジン：hifisampler
+                    得意なジャンル：和ロック
+                    得意な音域：mid2～hi`,
+            history: historyrenzokuon
         }
 
 
@@ -172,22 +203,30 @@
     function updateCharacter(){
         const image = document.getElementById("character-image");
         const description = document.getElementById("character-description");
+        const status = document.getElementById("character-status");
+        const historyElement = document.getElementById("character-history");
         const data = characterImages[currentIndex];
 
         // フェードアウト
         image.classList.add("character-fade");
         description.classList.add("character-fade");
+        status.classList.add("character-fade");
+        historyElement.classList.add("character-fade");
 
         setTimeout(function(){
 
-            // 画像を切り替える
+            // 画像・文章を切り替える
             image.src = data.src;
             image.alt = data.alt;
             description.textContent = data.description;
+            status.textContent = data.status;
+            historyElement.textContent = data.history;
 
             // フェードイン
             image.classList.remove("character-fade");
             description.classList.remove("character-fade");
+            status.classList.remove("character-fade");
+            historyElement.classList.remove("character-fade");
 
         }, 300);
     }

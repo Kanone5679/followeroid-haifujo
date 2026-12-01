@@ -119,13 +119,24 @@ body{
 /* フェード効果 */
 
 .character-image-area img,
-#character-description{
+#character-description,
+#character-status,
+#character-history{
     opacity:1;
     transition: opacity 0.3s ease;
 }
 
 .character-fade{
     opacity:0 !important;
+}
+
+/* 改行 */
+#character-status{
+    white-space:pre-line;
+}
+
+#character-history{
+    white-space:pre-line;
 }
 
 /* ========================================
