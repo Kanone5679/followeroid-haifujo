@@ -50,10 +50,7 @@
 
                 <p id="character-profile"></p>
                 <hr>
-                <p>
-                    明るく人懐こい性格。<br>
-                    名前は製造番号らしい。
-                </p>
+                <p id="character-profile2"></p>
                 <hr>
                 <p id="character-status"></p>
                 <hr>
@@ -164,6 +161,8 @@
             description: "K-803",
             name:"K-803",
             profile:profile803,
+            profile2:`明るく人懐こい性格。
+                    名前は製造番号らしい。`,
             status: `推奨エンジン：hifisampler、Moresampler
                     ※当音源はCVVCの使用を推奨しています。`,
             history: history803
@@ -175,6 +174,8 @@
             description: "K-804",
             name:"K-804",
             profile:profile804,
+            profile2:`にこにこしてて優しいけど、
+                    どこか怪しい。`,
             status: `推奨エンジン：hifisampler、Moresampler
                     　`,
             history: history804
@@ -196,6 +197,7 @@
         const description = document.getElementById("character-description");
         const name = document.getElementById("character-name");
         const profile = document.getElementById("character-profile");
+        const profile2 = document.getElementById("character-profile2");
         const status = document.getElementById("character-status");
         const historyElement = document.getElementById("character-history");
         const data = characterImages[currentIndex];
@@ -205,6 +207,7 @@
         description.classList.add("character-fade");
         name.classList.add("character-fade");
         profile.classList.add("character-fade");
+        profile2.classList.add("character-fade");
         status.classList.add("character-fade");
         historyElement.classList.add("character-fade");
 
@@ -216,6 +219,7 @@
             description.textContent = data.description;
             name.textContent = data.name;
             profile.textContent = data.profile;
+            profile2.textContent = data.profile2;
             status.textContent = data.status;
             historyElement.textContent = data.history;
 
@@ -224,6 +228,7 @@
             description.classList.remove("character-fade");
             name.classList.remove("character-fade");
             profile.classList.remove("character-fade");
+            profile2.classList.remove("character-fade");
             status.classList.remove("character-fade");
             historyElement.classList.remove("character-fade");
 
@@ -268,6 +273,7 @@
     document.getElementById("character-description").textContent = initialData.description;
     document.getElementById("character-name").textContent = initialData.name;
     document.getElementById("character-profile").textContent = initialData.profile;
+    document.getElementById("character-profile2").textContent = initialData.profile2;
     document.getElementById("character-status").textContent = initialData.status;
     document.getElementById("character-history").textContent = initialData.history;
 

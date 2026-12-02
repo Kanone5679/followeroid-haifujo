@@ -77,6 +77,7 @@ body{
 
 .character-image-area{
     position:relative;
+    height:1100px; /* 表示領域の高さ */
     display:flex;
     justify-content:center;
     align-items:center;
@@ -119,7 +120,9 @@ body{
 
 .character-image-area img,
 #character-description,
+#character-name,
 #character-profile,
+#character-profile2,
 #character-status,
 #character-history{
     opacity:1;
@@ -133,6 +136,10 @@ body{
 /* 改行 */
 
 #character-profile{
+    white-space:pre-line;
+}
+
+#character-profile2{
     white-space:pre-line;
 }
 
