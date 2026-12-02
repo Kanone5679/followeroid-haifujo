@@ -77,7 +77,7 @@ body{
 
 .character-image-area{
     position:relative;
-    height:1100px; /* 表示領域の高さ */
+    height:1100px;
     display:flex;
     justify-content:center;
     align-items:center;
