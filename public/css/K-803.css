@@ -77,11 +77,12 @@ body{
 
 .character-image-area{
     position:relative;
-    height:500px; /* 表示領域の高さ */
+    height:1100px; /* 表示領域の高さ */
     display:flex;
     justify-content:center;
     align-items:center;
     width:100%;
+    overflow:visible;
 }
 
 .character-image-area img{
