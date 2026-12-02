@@ -10,8 +10,8 @@ body{
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background:#FFFFFF;
-    color:#000000;
+    background:#dddada;
+    color:#E4007F;
     font-family: "BodyFont", sans-serif;
 }
 
@@ -34,7 +34,7 @@ body{
     top:20px;
     left:20px;
 
-    color:#000000;
+    color:#E4007F;
     font-size:20px;
     text-decoration:none;
 }
@@ -106,7 +106,7 @@ body{
 hr{
     border:none;
     height: 2px;
-    background: #000000;
+    background: #E4007F;
     border-radius: 999px;
     margin:25px 0;
 }
@@ -138,7 +138,7 @@ hr{
 
     border-radius:999px;
 
-    background:#000000;
+    background:#E4007F;
     color:#FFFFFF;
 
     font-size:18px;
@@ -147,7 +147,7 @@ hr{
 
 .download a:hover{
     background:#FFFFFF;
-    color:#000000;
+    color:#E4007F;
 }
 
 

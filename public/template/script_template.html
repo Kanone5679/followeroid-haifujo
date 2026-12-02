@@ -1,0 +1,143 @@
+    <script>
+
+    // 更新履歴の定義
+    const historytandokuon = 
+        `2026.XX.XX　v1.00作成
+        2026.XX.XX　v1.01公開
+        2026.XX.XX　v1.02公開
+    `;
+
+    const historytandokuon2 = 
+        `2026.XX.XX　v1.00作成
+        2026.XX.XX　v1.01公開
+        2026.XX.XX　v1.02公開
+    `;
+
+    const historyrenzokuon =
+        `2026.XX.XX　v1.00作成
+        2026.XX.XX　v1.01公開
+
+    `;
+
+    // 立ち絵の登録
+    const characterImages = [
+
+        {
+            src: "../img/XXtachie1.png",
+            alt: "XX立ち絵",
+            description: "XX",
+            status: `推奨エンジン：hifisampler
+                    得意なジャンル：
+                    得意な音域：`,
+            history: historytandokuon
+        },
+
+
+        {
+            src: "../img/XXtachie2.png",
+            alt: "XX2立ち絵",
+            description: "XX2",
+            status: `推奨エンジン：hifisampler
+                    得意なジャンル：
+                    得意な音域：`,
+            history: historytandokuon2
+        },
+
+        {
+            src: "../img/XXtachie3.png",
+            alt: "XX3立ち絵",
+            description: "XX3",
+            status: `推奨エンジン：hifisampler
+                    得意なジャンル：
+                    得意な音域：`,
+            history: historyrenzokuon
+        }
+
+
+    ];
+
+    // 立ち絵をあらかじめ読み込んでおく
+    characterImages.forEach(function(data){
+        const preload = new Image();
+        preload.src = data.src;
+    });
+
+    let currentIndex = 0;
+
+    // 表示を更新する処理
+    function updateCharacter(){
+        const image = document.getElementById("character-image");
+        const description = document.getElementById("character-description");
+        const profile = document.getElementById("character-profile");
+        const status = document.getElementById("character-status");
+        const historyElement = document.getElementById("character-history");
+        const data = characterImages[currentIndex];
+
+        // フェードアウト
+        image.classList.add("character-fade");
+        description.classList.add("character-fade");
+        profile.classList.add("character-fade");
+        status.classList.add("character-fade");
+        historyElement.classList.add("character-fade");
+
+        setTimeout(function(){
+
+            // 画像・文章を切り替える
+            image.src = data.src;
+            image.alt = data.alt;
+            description.textContent = data.description;
+            profile.textContent = data.profile;
+            status.textContent = data.status;
+            historyElement.textContent = data.history;
+
+            // フェードイン
+            image.classList.remove("character-fade");
+            description.classList.remove("character-fade");
+            profile.classList.remove("character-fade");
+            status.classList.remove("character-fade");
+            historyElement.classList.remove("character-fade");
+
+        }, 300);
+    }
+
+    // 前へ
+    document.getElementById("prev-character").addEventListener("click", function(){
+
+        currentIndex--;
+
+        if(currentIndex < 0){
+            currentIndex = characterImages.length - 1;
+        }
+
+        updateCharacter();
+
+    });
+
+    // 次へ
+    document.getElementById("next-character").addEventListener("click", function(){
+
+        currentIndex++;
+
+        if(currentIndex >= characterImages.length){
+            currentIndex = 0;
+        }
+
+        updateCharacter();
+
+    });
+
+    // 画像が1枚だけなら矢印を非表示
+    if(characterImages.length <= 1){
+        document.getElementById("prev-character").style.display = "none";
+        document.getElementById("next-character").style.display = "none";
+    }
+
+    // 初回読み込み時のテキスト設定
+    const initialData = characterImages[currentIndex];
+
+    document.getElementById("character-description").textContent = initialData.description;
+    document.getElementById("character-profile").textContent = initialData.profile;
+    document.getElementById("character-status").textContent = initialData.status;
+    document.getElementById("character-history").textContent = initialData.history;
+
+    </script>

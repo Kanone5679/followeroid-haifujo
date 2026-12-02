@@ -46,33 +46,16 @@
 
             <section class="profile">
                 <hr>
-                <h2>K-803</h2>
+                <h2 id="character-name">K-803</h2>
 
-                <p>
-                    読み：ケーハチマルサン/ハッピャクサン<br>
-                    性別：無/男性<br>
-                    年齢：-<br>
-                    身長：155cm<br>
-                    <br>
-                    髪色：オレンジに黒のインナーカラー<br>
-                    目の色：緑<br>
-                    服装：好きに脱ぎ着できます〇<br>
-                    　　　指先と足のオレンジ色はボディーについてる色なので変えれません。<br>
-                    <br>
-                    好きなもの：ゲーム（ソシャゲからボドゲまで）<br>
-                    <br>
-                    一人称：ボク<br>
-                    二人称：キミ
-                </p>
+                <p id="character-profile"></p>
                 <hr>
                 <p>
                     明るく人懐こい性格。<br>
                     名前は製造番号らしい。
                 </p>
                 <hr>
-                <p>
-                    当音源はCVVCの使用を推奨しています。
-                </p>
+                <p id="character-status"></p>
                 <hr>
             </section>
 
@@ -107,14 +90,7 @@
             <section class="history">
                 <h2>更新履歴</h2>
 
-                <p>
-                    2026.09.25　単独音公開<br>
-                    2026.09.26　連続音・連続音（低）公開<br>
-                    2026.10.03　CVVC公開<br>
-                    2026.10.04　CVVC更新<br>
-                    2026.11.08　K-804（アペンド音源）公開<br>
-                    2026.11.10　K-804（アペンド音源）更新（囁音源統合）
-                </p>
+                <p id="character-history"></p>
             </section>
 
         </div>
@@ -129,19 +105,79 @@
 
     <script>
 
+    // プロフィールの定義
+    const profile803 = `
+        読み：ケーハチマルサン/ハッピャクサン
+        性別：無/男性
+        年齢：-
+        身長：155cm
+        　
+        髪色：オレンジに黒のインナーカラー
+        目の色：緑
+        服装：好きに脱ぎ着できます〇
+        　　　指先と足のオレンジ色はボディーについてる色なので変えれません。
+        　
+        好きなもの：ゲーム（ソシャゲからボドゲまで）
+        　
+        一人称：ボク
+        二人称：キミ
+        `;
+
+    const profile804 = `
+        読み：けーはちまるよん、けーはっぴゃくよん
+        性別：男性
+        年齢：-
+        身長：199cm
+        　
+        髪色：オレンジに黒のインナーカラー
+        目の色：黒
+        服装：指先と足にオレンジ色の塗装。
+        　　　その色を隠したいので手袋をしている。
+        　
+        好きなもの：ワイン
+        　
+        一人称：ボク
+        二人称：君
+        `;
+
+    // 更新履歴の定義
+    const history803 = 
+        `2026.09.25　単独音公開
+        2026.09.26　連続音・連続音（低）公開
+        2026.10.03　CVVC公開
+        2026.10.04　CVVC更新
+    `;
+
+    const history804 = 
+        `2026.11.08　アペンド音源公開
+        2026.11.10　アペンド音源更新（囁音源統合）
+        　
+        　
+    `;
+
     // 立ち絵の登録
     const characterImages = [
 
         {
             src: "../img/K-803tachie.png",
             alt: "K-803立ち絵",
-            description: "K-803"
+            description: "K-803",
+            name:"K-803",
+            profile:profile803,
+            status: `推奨エンジン：hifisampler、Moresampler
+                    ※当音源はCVVCの使用を推奨しています。`,
+            history: history803
         },
 
         {
             src: "../img/K-804tachie.png",
             alt: "K-804立ち絵",
-            description: "K-804"
+            description: "K-804",
+            name:"K-804",
+            profile:profile804,
+            status: `推奨エンジン：hifisampler、Moresampler
+                    　`,
+            history: history804
         }
 
     ];
@@ -158,22 +194,38 @@
     function updateCharacter(){
         const image = document.getElementById("character-image");
         const description = document.getElementById("character-description");
+        const name = document.getElementById("character-name");
+        const profile = document.getElementById("character-profile");
+        const status = document.getElementById("character-status");
+        const historyElement = document.getElementById("character-history");
         const data = characterImages[currentIndex];
 
         // フェードアウト
         image.classList.add("character-fade");
         description.classList.add("character-fade");
+        name.classList.add("character-fade");
+        profile.classList.add("character-fade");
+        status.classList.add("character-fade");
+        historyElement.classList.add("character-fade");
 
         setTimeout(function(){
 
-            // 画像を切り替える
+            // 画像・文章を切り替える
             image.src = data.src;
             image.alt = data.alt;
             description.textContent = data.description;
+            name.textContent = data.name;
+            profile.textContent = data.profile;
+            status.textContent = data.status;
+            historyElement.textContent = data.history;
 
             // フェードイン
             image.classList.remove("character-fade");
             description.classList.remove("character-fade");
+            name.classList.remove("character-fade");
+            profile.classList.remove("character-fade");
+            status.classList.remove("character-fade");
+            historyElement.classList.remove("character-fade");
 
         }, 300);
     }
@@ -209,6 +261,15 @@
         document.getElementById("prev-character").style.display = "none";
         document.getElementById("next-character").style.display = "none";
     }
+
+    // 初回読み込み時のテキスト設定
+    const initialData = characterImages[currentIndex];
+
+    document.getElementById("character-description").textContent = initialData.description;
+    document.getElementById("character-name").textContent = initialData.name;
+    document.getElementById("character-profile").textContent = initialData.profile;
+    document.getElementById("character-status").textContent = initialData.status;
+    document.getElementById("character-history").textContent = initialData.history;
 
     </script>
 
