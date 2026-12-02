@@ -93,6 +93,7 @@ body{
     width:auto;
     height:auto;
     object-fit:contain;
+    transform:translateX(-25px);
 }
 
 /* 矢印 */
