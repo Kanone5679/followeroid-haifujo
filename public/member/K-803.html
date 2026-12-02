@@ -273,6 +273,8 @@
     // 初回読み込み時のテキスト設定
     const initialData = characterImages[currentIndex];
 
+    document.getElementById("character-image").style.transform = `scale(${initialData.scale || 1})`;
+
     document.getElementById("character-description").textContent = initialData.description;
     document.getElementById("character-name").textContent = initialData.name;
     document.getElementById("character-profile").textContent = initialData.profile;
