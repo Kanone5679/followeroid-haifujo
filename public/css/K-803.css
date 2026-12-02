@@ -87,6 +87,7 @@ body{
 .character-image-area img{
     display:block;
     max-width:100%;
+    max-height:100%;
     /* max-height:1600px; */
     width:auto;
     height:auto;
