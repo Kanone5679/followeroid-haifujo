@@ -48,8 +48,8 @@ body{
 /* アイコン */
 .header-icon {
     position: absolute;
-    top: calc(50% + 40px);
-    left: calc(50% + 300px);
+    top: calc(50% + 42px);
+    left: calc(50% + 275px);
     transform: translateY(-50%);
 }
 
