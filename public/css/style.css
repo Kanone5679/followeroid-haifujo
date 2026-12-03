@@ -48,7 +48,7 @@ body{
 /* アイコン */
 .header-icon {
     position: absolute;
-    top: calc(50% + 40px);
+    top: calc(50% + 41px);
     left: calc(50% + 275px);
     transform: translateY(-50%);
 }
@@ -161,7 +161,7 @@ main {
 
     /* タイトル */
     .site-header h1 {
-        font-size: 36px;
+        font-size: 28px;
         margin-top: 30px;
     }
 
@@ -178,11 +178,12 @@ main {
 
     /* 説明文 */
     .tou-section h3 {
-        font-size: 16px;
+        font-size: 12px;
+        font-family:"BodyFont", sans-serif;
     }
 
     .tou-section .TOU-url {
-        font-size: 16px;
+        font-size: 12px;
         margin-bottom: 40px;
     }
 
@@ -192,6 +193,7 @@ main {
         max-width: calc(100% - 40px);
         font-size: 20px;
         box-sizing: border-box;
+        font-family: "BodyFont", sans-serif;
     }
 
     .link-block h2 {
