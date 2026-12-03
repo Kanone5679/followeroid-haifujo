@@ -39,6 +39,25 @@ h1{
     margin:40px 0 5px;
 }
 
+/* ヘッダー配置 */
+.site-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* アイコン */
+.header-icon img{
+    width:40px;
+    height:40px;
+    object-fit:contain;
+    display:block;
+}
+
+.header-icon:hover{
+    opacity:0.6;
+}
+
 /* ーーーーー 説明文 ーーーーー */
 .tou-section h3 {
     color:#FFFFFF;
