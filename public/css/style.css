@@ -29,7 +29,13 @@ body{
 }
 
 /* ーーーーー タイトル ーーーーー */
-h1{
+
+/* ヘッダー */
+.site-header {
+    position: relative;
+}
+
+.site-header h1 {
     color:#FFFFFF;
     font-family:"TitleFont", sans-serif;
     font-size:48px;
@@ -39,23 +45,23 @@ h1{
     margin:40px 0 5px;
 }
 
-/* ヘッダー配置 */
-.site-header{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
 /* アイコン */
-.header-icon img{
-    width:40px;
-    height:40px;
-    object-fit:contain;
-    display:block;
+.header-icon {
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 150px);
+    transform: translateY(-50%);
 }
 
-.header-icon:hover{
-    opacity:0.6;
+.header-icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+}
+
+.header-icon:hover {
+    opacity: 0.6;
 }
 
 /* ーーーーー 説明文 ーーーーー */
