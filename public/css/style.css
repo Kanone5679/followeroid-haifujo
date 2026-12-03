@@ -48,14 +48,14 @@ body{
 /* アイコン */
 .header-icon {
     position: absolute;
-    top: calc(50% + 20px);
-    left: calc(50% + 200px);
+    top: calc(50% + 25px);
+    left: calc(50% + 300px);
     transform: translateY(-50%);
 }
 
 .header-icon img {
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
     object-fit: contain;
     display: block;
 }
