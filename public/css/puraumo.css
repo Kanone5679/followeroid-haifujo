@@ -10,7 +10,7 @@ body{
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background:#dddada;
+    background:#dba2db;
     color:#E4007F;
     font-family: "BodyFont", sans-serif;
 }
