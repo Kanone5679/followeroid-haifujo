@@ -52,6 +52,7 @@ body{
     display:flex;
     flex-direction:column;
     align-items:center;
+    transform:translateX(-50px);
 }
 
 /* 画像と矢印 */
@@ -63,7 +64,6 @@ body{
     justify-content:center;
     align-items:center;
     width:150%;
-    transform:translateX(-125px);
     overflow:visible;
 }
 
