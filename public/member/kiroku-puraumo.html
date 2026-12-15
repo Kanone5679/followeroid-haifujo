@@ -221,7 +221,6 @@
             // 画像・文章を切り替える
             image.src = data.src;
             image.alt = data.alt;
-            // image.style.transform = `scale(${data.scale || 1})`;
             description.textContent = data.description;
             name.textContent = data.name;
             profile.textContent = data.profile;
@@ -275,8 +274,6 @@
 
     // 初回読み込み時のテキスト設定
     const initialData = characterImages[currentIndex];
-
-    document.getElementById("character-image").style.transform = `scale(${initialData.scale || 1})`;
 
     document.getElementById("character-description").textContent = initialData.description;
     document.getElementById("character-name").textContent = initialData.name;

@@ -75,7 +75,7 @@ body{
     width:auto;
     height:auto;
     object-fit:contain;
-    transform:translateX(-300px) !important;
+    transform:translateX(-150px);
 }
 
 /* 矢印 */
