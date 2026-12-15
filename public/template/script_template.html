@@ -1,3 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>XX</title>
+    <link rel="stylesheet" href="../css/XX.css">
+</head>
+
+<body>
+
+    <a href="../index.html" class="home-link">メインページへ</a>
+
+    <main class="member-page">
+
+        <!-- 左：立ち絵 -->
+        <div class="character">
+            <div class="character-image-area">
+                <button class="character-arrow"
+                        id="prev-character"
+                        type="button"
+                        aria-label="前の立ち絵">
+                    ◀
+                </button>
+
+                <div class="character-display">
+                    <img id="character-image"
+                        src="../img/XXtachie.png"
+                        alt="XX立ち絵">
+                </div>
+
+                <button class="character-arrow"
+                        id="next-character"
+                        type="button"
+                        aria-label="次の立ち絵">
+                    ▶
+                </button>
+            </div>
+
+            <p id="character-description">XX</p>
+        </div>
+
+        <!-- ここに情報 -->
+
+    </main>
+
+
+    <footer class="footer">
+        <p>各種コンテンツは利用規約をご確認の上ご利用ください</p>
+        <p>@2026 XX</p>
+    </footer>
+    
     <script>
 
     // 更新履歴の定義
@@ -141,3 +193,6 @@
     document.getElementById("character-history").textContent = initialData.history;
 
     </script>
+
+</body>
+</html>

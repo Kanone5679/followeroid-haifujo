@@ -66,6 +66,64 @@ body{
     object-fit:contain;
 }
 
+/* 矢印 */
+
+.character-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:10;
+
+    border:none;
+    background:transparent;
+    font-size:22px;
+    color:#E4007F;
+    cursor:pointer;
+}
+
+#prev-character{
+    left:0;
+}
+
+#next-character{
+    right:0;
+}
+
+/* フェード効果 */
+
+.character-image-area img,
+#character-description,
+#character-name,
+#character-profile,
+#character-profile2,
+#character-status,
+#character-history{
+    opacity:1;
+    transition: opacity 0.3s ease;
+}
+
+.character-fade{
+    opacity:0 !important;
+}
+
+/* 改行 */
+
+#character-profile{
+    white-space:pre-line;
+}
+
+#character-profile2{
+    white-space:pre-line;
+}
+
+#character-status{
+    white-space:pre-line;
+}
+
+#character-history{
+    white-space:pre-line;
+}
+
 
 /* ========================================
    右：情報
