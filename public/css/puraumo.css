@@ -49,21 +49,29 @@ body{
 
 .character{
     width:550px;
-    flex-shrink:0;
-
     display:flex;
-    justify-content:center;
-    align-items:flex-start;
+    flex-direction:column;
+    align-items:center;
 }
 
-.character img{
+/* 画像と矢印 */
+
+.character-image-area{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+}
+
+.character-image-area img{
+    display:block;
     max-width:150%;
     max-height:1600px;
-
     width:auto;
     height:auto;
-
     object-fit:contain;
+    transform:translateX(-100px);
 }
 
 /* 矢印 */
