@@ -185,6 +185,7 @@
         {
             src: "../img/puraumotachie.png",
             alt: "記録媒体-プラウモ立ち絵",
+            scale: 1.0,
             description: "記録媒体-プラウモ",
             name:"記録媒体-プラウモ",
             profile:profilekiroku,
@@ -203,6 +204,7 @@
         {
             src: "../img/puraumocvvctachie.png",
             alt: "特務媒体-プラウモ立ち絵",
+            scale: 1.0,
             description: "特務媒体-プラウモ",
             name:"特務媒体-プラウモ",
             profile:profiletokumu,
@@ -217,6 +219,7 @@
         {
             src: "../img/hasonpuraumotachie.png",
             alt: "破■媒体-プラウモ立ち絵",
+            scale: 0.8,
             description: "破■媒体-プラウモ",
             name:"破■媒体-プラウモ",
             profile:profilehason,
@@ -261,6 +264,7 @@
             // 画像・文章を切り替える
             image.src = data.src;
             image.alt = data.alt;
+            image.style.transform = `scale(${data.scale || 1})`;
             description.textContent = data.description;
             name.textContent = data.name;
             profile.textContent = data.profile;
@@ -314,6 +318,8 @@
 
     // 初回読み込み時のテキスト設定
     const initialData = characterImages[currentIndex];
+
+    document.getElementById("character-image").style.transform = `scale(${initialData.scale || 1})`;
 
     document.getElementById("character-description").textContent = initialData.description;
     document.getElementById("character-name").textContent = initialData.name;

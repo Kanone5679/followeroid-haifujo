@@ -47,7 +47,7 @@
 
             <section class="profile">
                 <hr>
-                <h2>阿藤まつり（りりロイド）</h2>
+                <h2>阿藤まつり</h2>
 
                 <p>
                     読み：あとうまつり<br>
@@ -99,6 +99,10 @@
 
                 <a href="https://github.com/Kanone5679/UTAU-zip-download-files/releases/download/riri/atomatsurisasayaki_tandokuon.zip" download>
                     阿藤まつり（囁）.zip
+                </a>
+
+                <a href="https://github.com/Kanone5679/UTAU-zip-download-files/releases/download/riri/atomatsurimayakashi_tandokuon.zip" download>
+                    阿藤まつり（瞞）.zip
                 </a>
 
                 <a href="https://github.com/Kanone5679/UTAU-zip-download-files/releases/download/riri/atomatsuri_renzokuon.zip" download>
@@ -167,7 +171,14 @@
 
     const historycvvc = 
         `2026.12.09　プロトタイプ作成
-        2026.12.11　v1.00作成
+        2026.12.11　v1.00公開
+        　
+        　
+    `;
+
+    const historymayakashi = 
+        `2026.12.25　v1.00公開
+        　
         　
         　
     `;
@@ -179,7 +190,8 @@
             src: "../img/matsuritachie.png",
             alt: "阿藤まつり立ち絵",
             description: "阿藤まつり",
-            status: `推奨エンジン：doppeltler64
+            status: `【通常単独音】
+                    推奨エンジン：doppeltler64
                     得意なジャンル：和ロック・演歌
                     得意な音域：mid2～hi`,
             history: historytandokuon
@@ -189,7 +201,8 @@
             src: "../img/matsuri_sasayakitachie.png",
             alt: "阿藤まつり（囁）立ち絵",
             description: "阿藤まつり（囁）",
-            status: `推奨エンジン：tn_fnds・hifisampler
+            status: `【囁単独音】
+                    推奨エンジン：tn_fnds・hifisampler
                     得意なジャンル：バラード
                     得意な音域：mid2～hi`,
             history: historysasayaki
@@ -199,7 +212,8 @@
             src: "../img/matsuri_renzokuontachie.png",
             alt: "阿藤まつり（連続音）立ち絵",
             description: "阿藤まつり（連続音）",
-            status: `推奨エンジン：hifisampler
+            status: `【通常連続音】
+                    推奨エンジン：hifisampler
                     得意なジャンル：和ロック
                     得意な音域：mid2～hi`,
             history: historyrenzokuon
@@ -209,10 +223,22 @@
             src: "../img/matsuri_cvvctachie.png",
             alt: "阿藤まつり（cvvc）立ち絵",
             description: "阿藤まつり（cvvc）",
-            status: `推奨エンジン：hifisampler
+            status: `【通常cvvc】
+                    推奨エンジン：hifisampler
                     得意なジャンル：テクノ・ポップ
                     得意な音域：mid2～hi`,
             history: historycvvc
+        },
+
+        {
+            src: "../img/matsuri_mayakashitachie.png",
+            alt: "阿藤まつり（瞞）立ち絵",
+            description: "阿藤まつり（瞞）",
+            status: `【低音単独音】
+                    推奨エンジン：hifisampler
+                    得意なジャンル：バラード・コーラス
+                    得意な音域：mid1`,
+            history: historymayakashi
         }
 
 
